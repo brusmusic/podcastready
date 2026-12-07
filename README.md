@@ -1,17 +1,23 @@
-# Website Apps
+# Web Apps
 
-Shared source repository for browser apps published on [oyvindblikstad.com](https://oyvindblikstad.com/).
+This repository is the shared source project for browser applications published on [oyvindblikstad.com](https://oyvindblikstad.com/).
 
 ## Apps
 
-- [PodcastReady](apps/podcastready/) — browser-local podcast editing, audio analysis and WAV export.
+- [PodcastReady](apps/podcastready/) — browser-local podcast editing, analysis and WAV / MP3 export.
 
-Each app is self-contained under `apps/`. Production files are published to the matching folder in `brusmusic/oyvindblikstad`.
+Each app is kept self-contained. Production files are copied into the corresponding folder in the static website repository when a release is published.
 
 ## Local preview
 
-Run `python3 -m http.server 8000` from the repository root, then open `http://localhost:8000/apps/podcastready/`.
+Serve the repository root over HTTP so browser workers and project files work:
+
+```sh
+python3 -m http.server 8000
+```
+
+Then open `http://localhost:8000/apps/podcastready/`.
 
 ## Deployment
 
-The site is served from the root of `brusmusic/oyvindblikstad` using GitHub Pages. Copy an app's contents to its matching root folder (for example `podcastready/`) for a release. This repository remains the source of truth.
+The website is currently published from the root of `brusmusic/oyvindblikstad` with GitHub Pages. A release of an app must be copied to a folder at the website root (for example `podcastready/`) and committed there. Keep the app source here as the shared project source of truth.
